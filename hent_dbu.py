@@ -157,6 +157,25 @@ def parse_dato(tekst):
     return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
 
 
+
+# DBU skiftede omkring 3/11-26 deres kamprækker fra
+#   onclick="MatchProgramMatchClick('/resultater/kamp/NR_PULJE/kampinfo')"
+# til
+#   <tr ... data-match-program-url="/resultater/kamp/NR_PULJE/kampinfo">
+# Begge former læses, så et tilbageskifte hos DBU ikke vælter noget igen.
+KAMP_MAERKE = re.compile(
+    r"(?:MatchProgramMatchClick\('|data-match-program-url=\")"
+    r"/resultater/kamp/(\d+)_(\d+)/kampinfo")
+
+
+def kamp_stykker(side):
+    """(kampnr, puljeid, html-stykket efter mærket) for hver kamprække."""
+    fund = list(KAMP_MAERKE.finditer(side))
+    for i, m in enumerate(fund):
+        slut = fund[i + 1].start() if i + 1 < len(fund) else len(side)
+        yield m.group(1), m.group(2), side[m.end():slut]
+
+
 def soeg_puljer(idag):
     """Kampsøgningen: find (pulje-id -> {type, aargang}) for kommende VFF trænings-/pokalkampe."""
     fundne = {}
@@ -180,11 +199,7 @@ def soeg_puljer(idag):
             continue
         finally:
             time.sleep(2)
-        for del_ in side.split("MatchProgramMatchClick")[1:]:
-            m = re.match(r"\('/resultater/kamp/(\d+)_(\d+)/kampinfo'\)", del_)
-            if not m:
-                continue
-            pulje = m.group(2)
+        for _kampnr, pulje, del_ in kamp_stykker(side):
             celler = parse_celler(del_[:4000])
             raekke = next((c for c in celler if re.match(r"^U\d{2}\b", c) and ("Drenge" in c or "Cup" in c)), None)
             if not raekke:
@@ -215,10 +230,8 @@ def parse_pulje(pulje_id, info):
     """Alle VFF-kampe i puljens kampprogram (kolonner: -, kampnr, dato, tid, hjemme, ude, spillested, resultat)."""
     side = hent(f"https://www.dbu.dk/resultater/pulje/{pulje_id}/kampprogram")
     kampe = []
-    for del_ in side.split("MatchProgramMatchClick")[1:]:
-        m = re.match(r"\('/resultater/kamp/(\d+)_(\d+)/kampinfo'\)", del_)
-        if not m:
-            continue
+    for kampnr, _pulje, del_ in kamp_stykker(side):
+        del_ = del_[:6000]
         stadium_m = re.search(r"/resultater/stadium/(\d+)", del_[:6000])
         id_for_navn = {n.strip(): h for h, n in
                        re.findall(r'href="/resultater/hold/(\d+)_\d+"[^>]*>([^<]+)<', del_[:6000])}
@@ -227,7 +240,7 @@ def parse_pulje(pulje_id, info):
         raa_celler = re.findall(r"<td[^>]*>([\s\S]*?)</td>", del_[:6000])
         # celle 0 er tom/ikon; find kampnr-cellen og læs positionsbaseret derfra
         try:
-            nr_i = next(i for i, c in enumerate(celler) if c == m.group(1))
+            nr_i = next(i for i, c in enumerate(celler) if c == kampnr)
         except StopIteration:
             continue
         dato = parse_dato(celler[nr_i + 1]) if len(celler) > nr_i + 1 else None
@@ -250,7 +263,7 @@ def parse_pulje(pulje_id, info):
             kendt_id = info.get("holdid")
             if kendt_id:
                 if vores_id != kendt_id:
-                    print(f"    pulje {pulje_id}: kamp {m.group(1)} udeladt - "
+                    print(f"    pulje {pulje_id}: kamp {kampnr} udeladt - "
                           f"'{vores_navn}' (id {vores_id}) er ikke akademiets hold "
                           f"(forventet id {kendt_id})")
                     continue
@@ -259,14 +272,14 @@ def parse_pulje(pulje_id, info):
                 print(f"    pulje {pulje_id}: akademiets hold udpeget som "
                       f"'{vores_navn}' (id {vores_id})")
             else:
-                print(f"    pulje {pulje_id}: kamp {m.group(1)} udeladt - '{vores_navn}' "
+                print(f"    pulje {pulje_id}: kamp {kampnr} udeladt - '{vores_navn}' "
                       f"er ikke akademiets hold (markoer: {hold_markoer(vores_navn) or 'ingen'})")
                 continue
 
         score_home, score_away, straffe = parse_resultat(res_html)
         kampe.append({
             "team": info["aargang"],
-            "kampnr": m.group(1),
+            "kampnr": kampnr,
             "pulje": pulje_id,
             "match_type": info["type"],
             "date_iso": dato.isoformat(),
