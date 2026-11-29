@@ -11,6 +11,13 @@
   "seneste_kamp": "2026-11-22",
   "type": "liga"
  },
+ "504073": {
+  "aargang": "U19",
+  "holdid": "804267",
+  "raekke": "U19 Drenge/11:11 (2008-09) - DBU Jylland Pokal Pulje 1",
+  "seneste_kamp": "2026-12-13",
+  "type": "pokal"
+ },
  "508665": {
   "aargang": "U15",
   "raekke": "U15 Drenge Ligaen 2026/27 Pulje 1",
@@ -26,7 +33,7 @@
  "508670": {
   "aargang": "U19",
   "raekke": "U19 Drenge Ligaen 2026/27 Liga",
-  "seneste_kamp": "2026-12-01",
+  "seneste_kamp": "2026-11-30",
   "type": "liga"
  },
  "511880": {
@@ -34,6 +41,12 @@
   "raekke": "U16 Cup Drenge 2026/27 Pulje 1",
   "seneste_kamp": "2027-02-06",
   "type": "u16cup"
+ },
+ "512442": {
+  "aargang": "U15",
+  "raekke": "U15 Drenge Liga 2 / Træningskamp Træningskamp",
+  "seneste_kamp": "2027-02-27",
+  "type": "venlig"
  },
  "512452": {
   "aargang": "U14",
@@ -50,7 +63,13 @@
  "512465": {
   "aargang": "U13",
   "raekke": "U13 Drenge Liga 2 / Træningskamp Træningskamp",
-  "seneste_kamp": "2026-11-08",
+  "seneste_kamp": "2026-12-12",
+  "type": "venlig"
+ },
+ "512470": {
+  "aargang": "U13",
+  "raekke": "U13 Drenge Liga 3 x 25 min. / Træningskamp Træningskamp",
+  "seneste_kamp": "2027-01-16",
   "type": "venlig"
  }
 }
