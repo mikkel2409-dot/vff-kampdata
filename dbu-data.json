@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T21:16:58.671185+00:00",
+ "updated": "2026-11-30T15:56:12.745216+00:00",
  "teams": {
   "U19": [
    {
@@ -229,8 +229,8 @@
     "home_team": "OB",
     "away_team": "Viborg FF",
     "venue": "OB-Ådalen",
-    "score_home": null,
-    "score_away": null,
+    "score_home": 6,
+    "score_away": 0,
     "penalty_winner": null,
     "penalty_winner_goals": null,
     "penalty_loser_goals": null,
