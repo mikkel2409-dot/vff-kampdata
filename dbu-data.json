@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T21:16:58.203898+00:00",
+ "updated": "2026-12-06T13:48:16.502757+00:00",
  "teams": {
   "U19": [
    {
@@ -109,6 +109,24 @@
     "penalty_winner_goals": null,
     "penalty_loser_goals": null,
     "address": "Rughavevej 39 b, 8800 Viborg"
+   },
+   {
+    "team": "U19",
+    "kampnr": "829492",
+    "pulje": "512414",
+    "match_type": "venlig",
+    "date_iso": "2026-10-03",
+    "weekday": "lør.",
+    "time": "13:00",
+    "home_team": "Silkeborg IF",
+    "away_team": "Viborg FF",
+    "venue": "Søholt Idrætsanlæg",
+    "score_home": null,
+    "score_away": null,
+    "penalty_winner": null,
+    "penalty_winner_goals": null,
+    "penalty_loser_goals": null,
+    "address": "Ansvej 110, 8600 Silkeborg"
    },
    {
     "team": "U19",
@@ -253,6 +271,42 @@
     "penalty_winner_goals": null,
     "penalty_loser_goals": null,
     "address": "Ringkøbingvej 78, 7400 Herning"
+   },
+   {
+    "team": "U19",
+    "kampnr": "863600",
+    "pulje": "512414",
+    "match_type": "venlig",
+    "date_iso": "2027-01-29",
+    "weekday": "fre.",
+    "time": "17:00",
+    "home_team": "Randers Freja",
+    "away_team": "Viborg FF",
+    "venue": "Randers Stadion, kunstgræs",
+    "score_home": null,
+    "score_away": null,
+    "penalty_winner": null,
+    "penalty_winner_goals": null,
+    "penalty_loser_goals": null,
+    "address": "Viborgvej 92, 8920 Randers NV"
+   },
+   {
+    "team": "U19",
+    "kampnr": "514995",
+    "pulje": "512414",
+    "match_type": "venlig",
+    "date_iso": "2027-01-30",
+    "weekday": "lør.",
+    "time": "14:00",
+    "home_team": "Randers Freja",
+    "away_team": "Viborg FF",
+    "venue": "Randers Stadion, kunstgræs",
+    "score_home": null,
+    "score_away": null,
+    "penalty_winner": null,
+    "penalty_winner_goals": null,
+    "penalty_loser_goals": null,
+    "address": "Viborgvej 92, 8920 Randers NV"
    }
   ],
   "U13": [
@@ -872,6 +926,24 @@
    },
    {
     "team": "U14",
+    "kampnr": "853457",
+    "pulje": "512453",
+    "match_type": "venlig",
+    "date_iso": "2027-01-30",
+    "weekday": "lør.",
+    "time": "10:00",
+    "home_team": "Hobro IK",
+    "away_team": "Viborg FF",
+    "venue": "DS Arena - Kunstgræs (Hobro)",
+    "score_home": null,
+    "score_away": null,
+    "penalty_winner": null,
+    "penalty_winner_goals": null,
+    "penalty_loser_goals": null,
+    "address": "Amerikavej 9A, 9500 Hobro"
+   },
+   {
+    "team": "U14",
     "kampnr": "853403",
     "pulje": "512452",
     "match_type": "venlig",
@@ -1141,6 +1213,24 @@
     "penalty_winner_goals": null,
     "penalty_loser_goals": null,
     "address": "Hornevej 2, 9220 Aalborg Øst"
+   },
+   {
+    "team": "U15",
+    "kampnr": "854444",
+    "pulje": "512439",
+    "match_type": "venlig",
+    "date_iso": "2027-01-30",
+    "weekday": "lør.",
+    "time": "12:00",
+    "home_team": "Randers Freja",
+    "away_team": "Viborg FF",
+    "venue": "Randers Stadion, kunstgræs",
+    "score_home": null,
+    "score_away": null,
+    "penalty_winner": null,
+    "penalty_winner_goals": null,
+    "penalty_loser_goals": null,
+    "address": "Viborgvej 92, 8920 Randers NV"
    },
    {
     "team": "U15",

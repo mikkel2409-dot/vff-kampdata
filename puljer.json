@@ -42,6 +42,18 @@
   "seneste_kamp": "2027-02-06",
   "type": "u16cup"
  },
+ "512414": {
+  "aargang": "U19",
+  "raekke": "U19 Drenge Ligaen (DBU) / Træningskamp Træningskamp",
+  "seneste_kamp": "2027-01-30",
+  "type": "venlig"
+ },
+ "512439": {
+  "aargang": "U15",
+  "raekke": "U15 Drenge Ligaen (DBU) / Træningskamp Træningskamp",
+  "seneste_kamp": "2027-01-30",
+  "type": "venlig"
+ },
  "512441": {
   "aargang": "U15",
   "raekke": "U15 Drenge Liga 1 / Træningskamp Træningskamp",
@@ -58,6 +70,12 @@
   "aargang": "U14",
   "raekke": "U14 Drenge Liga 1 / Træningskamp",
   "seneste_kamp": "2027-02-27",
+  "type": "venlig"
+ },
+ "512453": {
+  "aargang": "U14",
+  "raekke": "U14 Drenge Liga 2 / Træningskamp Træningskamp",
+  "seneste_kamp": "2027-01-30",
   "type": "venlig"
  },
  "512464": {
