@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T19:58:33.245272+00:00",
+ "updated": "2026-12-11T21:11:18.884395+00:00",
  "teams": {
   "U19": [
    {
@@ -1803,8 +1803,8 @@
     "home_team": "Viborg FF",
     "away_team": "Hobro IK",
     "venue": "Viborg FF´s anlæg",
-    "score_home": null,
-    "score_away": null,
+    "score_home": 3,
+    "score_away": 3,
     "penalty_winner": null,
     "penalty_winner_goals": null,
     "penalty_loser_goals": null,
